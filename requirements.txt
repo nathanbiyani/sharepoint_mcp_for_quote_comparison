@@ -1,0 +1,7 @@
+mcp[cli]
+httpx
+azure-identity
+msal
+python-dotenv
+uvicorn
+starlette

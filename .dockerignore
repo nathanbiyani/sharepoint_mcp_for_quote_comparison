@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.refresh_token
+.token_cache.json
+.git/
+.gitignore
+test_tools.py
+get_refresh_token.py
+Quotes.xlsx

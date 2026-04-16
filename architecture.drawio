@@ -1,0 +1,116 @@
+<mxfile host="65bd71144e">
+    <diagram id="arch" name="Hillrom Quote QA Architecture">
+        <mxGraphModel dx="1343" dy="1113" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="#F8FAFC" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="Agentic Price Comparison Between Quotes" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;fontColor=#1E293B;" parent="1" vertex="1">
+                    <mxGeometry x="540" y="17" width="520" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="phase1_label" value="&lt;font style=&quot;font-size:18px;font-weight:bold;color:#9A3412;&quot;&gt;Phase 1: Index Historical Quotes (Offline)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];strokeColor=none;fillColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="140" y="68" width="500" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="bg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.5;arcSize=5;dashed=1;dashPattern=8 4;opacity=50;" parent="1" vertex="1">
+                    <mxGeometry x="130" y="100" width="1340" height="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="offline" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;span style=&quot;font-size:15px;font-weight:bold;color:#C2410C;&quot;&gt;📋 index_quotes.py&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#9A3412;&quot;&gt;One-time / periodic indexing script.&lt;br&gt;Run manually after uploading new&lt;br&gt;historical quote PDFs to SharePoint.&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#F97316;strokeWidth=2;fontSize=12;arcSize=10;verticalAlign=middle;align=left;spacingLeft=12;" parent="1" vertex="1">
+                    <mxGeometry x="170" y="125" width="280" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="spdocs1" value="&lt;b&gt;📁 SharePoint Document Library&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;Historical quote PDFs&lt;br&gt;9 files across 3 customers&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="170" y="280" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="docintel1" value="&lt;b&gt;🧠 Azure Document Intelligence&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;prebuilt-layout model&lt;br&gt;Extracts tables, text, key-value pairs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="196" width="320" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="splist" value="&lt;b&gt;📊 SharePoint List (indexed_quotes)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;Structured historical pricing corpus&lt;br&gt;Part numbers, descriptions, unit prices, customers&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#10B981;strokeWidth=2.5;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="990" y="196" width="420" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1e1" value="&lt;font color=&quot;#EA580C&quot; style=&quot;font-size:10px;&quot;&gt;① List &amp;amp;&lt;br&gt;download PDFs&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F97316;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="offline" target="spdocs1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1e2" value="&lt;font color=&quot;#EA580C&quot; style=&quot;font-size:10px;&quot;&gt;② Extract tables &amp;amp; structure&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F97316;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="offline" target="docintel1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1e3" value="&lt;font color=&quot;#EA580C&quot; style=&quot;font-size:10px;&quot;&gt;③ Write structured&lt;br&gt;quote data&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#F97316;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="docintel1" target="splist" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="divider" value="" style="line;strokeWidth=2;strokeColor=#CBD5E1;dashed=1;dashPattern=12 8;" parent="1" vertex="1">
+                    <mxGeometry x="130" y="440" width="1340" height="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="phase2_label" value="&lt;font style=&quot;font-size:18px;font-weight:bold;color:#312E81;&quot;&gt;Phase 2: Review New Quote (Runtime)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];strokeColor=none;fillColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="140" y="462" width="500" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="bg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#E2E8F0;strokeWidth=1;arcSize=5;opacity=50;" parent="1" vertex="1">
+                    <mxGeometry x="130" y="495" width="1340" height="830" as="geometry"/>
+                </mxCell>
+                <mxCell id="user" value="&lt;b&gt;👤  QA Analyst&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#0891B2;fontColor=#FFFFFF;strokeColor=none;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="680" y="515" width="240" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="upload_note" value="&lt;font color=&quot;#64748B&quot; style=&quot;font-size:11px;font-style:italic;&quot;&gt;Uploads new quote PDF to SharePoint, then asks agent to review it&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];strokeColor=none;fillColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="570" width="480" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="user" target="prompt" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt" value="&lt;b&gt;Natural Language Prompt&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;&amp;quot;Review the new quote PRC QWAQ22999 CHRISTUS SOUTHERN NEW MEXICO.pdf&amp;quot;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;fontSize=13;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="610" width="800" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="prompt" target="agent" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="agent" value="&lt;div style=&quot;text-align:left;padding-left:20px;&quot;&gt;&lt;span style=&quot;font-size:20px;font-weight:bold;&quot;&gt;🤖  Quote QA Agent&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;opacity:0.85;&quot;&gt;Azure AI Foundry &amp;middot; GPT-5.4 (Reasoning) &amp;middot; Autonomous Tool-Calling&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;fontColor=#FFFFFF;strokeColor=none;fontSize=14;arcSize=8;verticalAlign=middle;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="170" y="720" width="1220" height="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge1" value="Pre-computed Analysis" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#1E293B;fontColor=#FFFFFF;strokeColor=none;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="1070" y="737" width="150" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge2" value="Tool-Calling" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#1E293B;fontColor=#FFFFFF;strokeColor=none;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="1235" y="737" width="115" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;generate_qa_report(file_name)&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeColor=#475569;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="agent" target="mcp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mcp" value="&lt;span style=&quot;font-size:17px;font-weight:bold;color:#065F46;&quot;&gt;MCP Server &amp;mdash; Quote QA Tools&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#047857;&quot;&gt;Azure Container Apps &amp;middot; Python FastMCP &amp;middot; Streamable HTTP&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2.5;arcSize=10;verticalAlign=middle;align=left;spacingLeft=105;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="870" width="540" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="mcp_badge" value="⬡ MCP" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#10B981;fontColor=#FFFFFF;strokeColor=#065F46;strokeWidth=1;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="505" y="895" width="90" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="spdocs2" value="&lt;b&gt;📁 SharePoint Document Library&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;New quote PDF&lt;br&gt;(uploaded by analyst)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="150" y="1048" width="280" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="docintel2" value="&lt;b&gt;🧠 Azure Document Intelligence&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;prebuilt-layout model&lt;br&gt;Extracts new quote structure&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="528" y="1048" width="295" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="splist2" value="&lt;b&gt;📊 SharePoint List (indexed_quotes)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#64748B;&quot;&gt;Historical corpus&lt;br&gt;(populated in Phase 1)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#10B981;strokeWidth=2.5;fontSize=13;arcSize=10;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="920" y="1048" width="310" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="&lt;font color=&quot;#475569&quot; style=&quot;font-size:10px;&quot;&gt;① Download new PDF&lt;br&gt;via Graph API&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B82F6;strokeWidth=1.5;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="mcp" target="spdocs2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="&lt;font color=&quot;#475569&quot; style=&quot;font-size:10px;&quot;&gt;② Extract tables&lt;br&gt;&amp;amp; structure&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B82F6;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="mcp" target="docintel2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="&lt;font color=&quot;#475569&quot; style=&quot;font-size:10px;&quot;&gt;③ generate_qa_report:&lt;br&gt;Load corpus &amp;amp; compare prices&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B82F6;strokeWidth=1.5;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="mcp" target="splist2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="&lt;font color=&quot;#7C3AED&quot; style=&quot;font-size:10px;&quot;&gt;Pre-computed&lt;br&gt;report JSON&lt;/font&gt;" style="rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;dashed=1;dashPattern=8 4;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.95;entryY=1;entryDx=0;entryDy=0;curved=1;" parent="1" source="mcp" target="agent" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1430" y="900"/>
+                            <mxPoint x="1430" y="808"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" value="&lt;font color=&quot;#7C3AED&quot; style=&quot;font-size:10px;&quot;&gt;Formatted QA Report&lt;br&gt;with comparison tables&lt;/font&gt;" style="rounded=1;html=1;strokeColor=#7C3AED;strokeWidth=1.5;dashed=1;dashPattern=8 4;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;curved=1;" parent="1" source="agent" target="user" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1460" y="720"/>
+                            <mxPoint x="1460" y="543"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
